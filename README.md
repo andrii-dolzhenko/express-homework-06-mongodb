@@ -1,5 +1,17 @@
 # Express Studio · Homework 06 · MongoDB Atlas
 
+[![CI](https://github.com/andrii-dolzhenko/express-homework-06-mongodb/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/andrii-dolzhenko/express-homework-06-mongodb/actions/workflows/test.yml)
+[![GitHub Pages](https://github.com/andrii-dolzhenko/express-homework-06-mongodb/actions/workflows/deploy-pages.yml/badge.svg?branch=main)](https://github.com/andrii-dolzhenko/express-homework-06-mongodb/actions/workflows/deploy-pages.yml)
+![Tests](https://img.shields.io/badge/tests-171%20passed-brightgreen)
+![Line Coverage](https://img.shields.io/badge/line%20coverage-95.48%25-brightgreen)
+![Node.js](https://img.shields.io/badge/Node.js-24-339933)
+![MongoDB Atlas](https://img.shields.io/badge/MongoDB-Atlas-00ED64)
+
+**[Repository](https://github.com/andrii-dolzhenko/express-homework-06-mongodb) · [Static Demo](https://andrii-dolzhenko.github.io/express-homework-06-mongodb/)**
+
+The GitHub Pages demo is a static preview with sample documents. Run the application locally to access live MongoDB Atlas data, authentication, and server-side sessions.
+
+
 Express Studio is an educational Express 5 application integrating MongoDB Atlas with an existing REST API, Passport Local authentication, server-side sessions, and server-rendered Pug and EJS pages.
 
 Homework 06 introduces cloud database connectivity and a dedicated article library that retrieves documents from MongoDB Atlas using the official MongoDB Node.js Driver.
@@ -81,7 +93,7 @@ The existing in-memory CRUD endpoints remain independent of the MongoDB article 
 Clone the repository and install dependencies:
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/andrii-dolzhenko/express-homework-06-mongodb.git
 cd express-homework-06-mongodb
 yarn install --frozen-lockfile
 ```
@@ -470,6 +482,8 @@ and do not guarantee the absence of undiscovered vulnerabilities.
 ## Static GitHub Pages Preview
 
 The project includes a static preview generated from Express-rendered HTML.
+
+GitHub Pages preview: [Express Studio · Homework 06](https://andrii-dolzhenko.github.io/express-homework-06-mongodb/)
 
 Build and validate it locally:
 
