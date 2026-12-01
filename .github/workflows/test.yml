@@ -32,9 +32,13 @@ jobs:
         run: yarn install --frozen-lockfile --non-interactive
 
       - name: Check JavaScript syntax
+        shell: bash
         run: |
-          find src -name "*.mjs" -exec node --check {} \;
-          node --check src/public/js/demo.js
+          while IFS= read -r -d '' file; do
+            node --check "$file" || exit 1
+          done < <(find src scripts -type f \( -name "*.js" -o -name "*.mjs" -o -name "*.cjs" \) -print0)
+          node --check vitest.config.js
+          node --check vitest.setup.js
 
       - name: Run Vitest
         run: yarn test
