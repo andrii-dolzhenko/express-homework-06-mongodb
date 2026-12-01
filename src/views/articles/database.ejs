@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="<%= theme %>">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#11243d">
+    <title>MongoDB Atlas | Express Homework 06</title>
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+    <link rel="icon" href="/favicon.ico">
+    <link rel="stylesheet" href="/assets/css/styles.css">
+  </head>
+  <body>
+    <div class="site-shell">
+      <header class="site-header">
+        <div class="container header-inner">
+          <a class="brand" href="/demo" aria-label="Express Studio demo home">
+            <span class="brand-mark" aria-hidden="true">E6</span>
+            <span class="brand-copy"><strong>Express Studio</strong><small>EXPRESS / HOMEWORK 06 / MONGODB ATLAS</small></span>
+          </a>
+          <nav class="site-nav" aria-label="Main navigation">
+            <a class="nav-link" href="/demo">Demo</a>
+            <a class="nav-link" href="/users">Users</a>
+            <a class="nav-link" href="/articles">Articles</a>
+            <a class="nav-link" href="/articles/database" aria-current="page">Database</a>
+          </nav>
+          <form class="theme-form" action="/theme" method="post" aria-label="Choose color theme">
+            <input type="hidden" name="next" value="<%= currentPath %>">
+            <button class="theme-btn" type="submit" name="theme" value="light" aria-pressed="<%= theme === 'light' ? 'true' : 'false' %>">Light</button>
+            <button class="theme-btn" type="submit" name="theme" value="dark" aria-pressed="<%= theme === 'dark' ? 'true' : 'false' %>">Dark</button>
+          </form>
+        </div>
+      </header>
+      <main class="container page-content">
+        <a class="back-link" href="/demo">← Back to demo</a>
+
+        <section class="page-heading" aria-labelledby="page-title">
+          <p class="eyebrow">MONGODB ATLAS · SERVER-RENDERED</p>
+          <h1 id="page-title">Cloud article library</h1>
+          <p class="lead">Explore live documents retrieved from MongoDB Atlas using the official Node.js Driver.</p>
+        </section>
+
+        <section class="database-overview" aria-labelledby="database-info-title">
+          <div>
+            <p class="eyebrow">DATA SOURCE</p>
+            <h2 id="database-info-title">MongoDB Atlas</h2>
+            <span class="database-status">Read successful</span>
+          </div>
+          <dl class="database-meta">
+            <div>
+              <dt>Database</dt>
+              <dd><%= databaseName %></dd>
+            </div>
+            <div>
+              <dt>Collection</dt>
+              <dd>articles</dd>
+            </div>
+            <div>
+              <dt>Access</dt>
+              <dd>Read-only</dd>
+            </div>
+          </dl>
+        </section>
+
+        <section aria-labelledby="records-title">
+          <div class="section-heading">
+            <h2 id="records-title">Database documents</h2>
+            <span class="count"><%= articles.length %> <%= articles.length === 1 ? 'document' : 'documents' %></span>
+          </div>
+
+          <% if (articles.length) { %>
+            <ul class="record-grid">
+              <% articles.forEach((article) => { %>
+                <li>
+                  <article class="record-card database-card">
+                    <span class="record-kicker"><%= article.category || 'ARTICLE' %></span>
+                    <h3 class="record-title"><%= article.title || 'Untitled article' %></h3>
+                    <p class="database-description"><%= article.description || '' %></p>
+                    <% if (article.author) { %>
+                      <p class="database-author">By <%= article.author %></p>
+                    <% } %>
+                    <span class="record-id">ObjectId: <%= article._id %></span>
+                  </article>
+                </li>
+              <% }) %>
+            </ul>
+          <% } else { %>
+            <p class="empty-state">No articles found in the MongoDB collection.</p>
+          <% } %>
+        </section>
+      </main>
+      <footer class="site-footer">
+        <div class="container footer-inner"><span>Copyright © 2026 Andrii Dolzhenko.</span></div>
+      </footer>
+    </div>
+  </body>
+</html>
